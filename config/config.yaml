@@ -1,0 +1,45 @@
+# OpenAI Configuration
+openai:
+  api_key: "${OPENAI_API_KEY}"  
+  
+# Data Configuration
+data:
+  train_path: "data/train_data_with_content.csv"
+  test_path: "data/test.xlsx"
+  output_path: "data/output/"
+  
+# Model Configuration
+models:
+  analysis_model: "gpt-3.5-turbo" 
+  generation_model: "gpt-4"
+  
+# Platform Settings
+platforms:
+  - "linkedin"
+  - "twitter"                   
+  
+# Few-Shot Configuration
+few_shot:
+  max_examples: 5                      
+  example_selection_strategy: "relevance"  
+  
+# Agent Configuration
+agents:
+  agent1_scraping:
+    temperature: 0.1                  
+    
+  agent2_extraction:
+    temperature: 0.2                   
+    
+  agent4_compliance:
+    temperature: 0.1                  
+    
+  agent5_generation:
+    temperature: 0.8                   
+    disclosure_url: "https://bit.ly/2JzEDWl"  
+    
+# Output Configuration
+output:
+  save_intermediate: true              
+  include_metadata: true               
+  format: "csv"                        
