@@ -1,4 +1,4 @@
-# Capital X Multi-Agent Social Media Post Generator
+# Multi-Agent Social Media Post Generator
 
 A sophisticated AI-powered pipeline that transforms financial articles into compliant, engaging social media content optimized for LinkedIn and Twitter. Built with a 5-agent architecture using OpenAI's GPT models, this system automates the entire content creation process from web scraping to platform-optimized post generation.
 
@@ -19,9 +19,9 @@ A sophisticated AI-powered pipeline that transforms financial articles into comp
 
 ## Overview
 
-This system processes Capital X financial articles and generates multiple social media post variations through a sequential 5-agent pipeline. Each agent specializes in a specific aspect of content processing, from initial analysis to final post generation, ensuring high-quality, compliant, and engaging social media content.
+This system processes Company X financial articles and generates multiple social media post variations through a sequential 5-agent pipeline. Each agent specializes in a specific aspect of content processing, from initial analysis to final post generation, ensuring high-quality, compliant, and engaging social media content.
 
-The system leverages few-shot learning from successful human-written examples and incorporates financial compliance requirements to produce posts that maintain Capital X's professional brand voice while maximizing engagement.
+The system leverages few-shot learning from successful human-written examples and incorporates financial compliance requirements to produce posts that maintain Company X's professional brand voice while maximizing engagement.
 
 ## Architecture
 
@@ -57,13 +57,13 @@ ArticleData:
 ## Key Features
 
 - **Multi-Agent Architecture**: Specialized agents for scraping, analysis, platform adaptation, compliance, and generation
-- **Web Scraping**: Selenium-based extraction handling JavaScript-heavy Capital X websites
+- **Web Scraping**: Selenium-based extraction handling JavaScript-heavy Company X websites
 - **Few-Shot Learning**: Learns from successful human examples grouped by article URL
 - **Platform Optimization**: Different strategies and formatting for LinkedIn vs Twitter
 - **Financial Compliance**: Built-in FINRA/SEC regulation checking and safe language validation
 - **Configurable**: All model settings, temperatures, and platforms controlled via YAML configuration
 - **Scalable**: Batch processing with comprehensive metadata tracking and error handling
-- **Professional Output**: Maintains Capital X's brand voice and investment expertise positioning
+- **Professional Output**: Maintains Company X's brand voice and investment expertise positioning
 
 ## Installation
 
@@ -134,15 +134,15 @@ agents:
 ### Basic Usage
 
 ```python
-from src.pipeline import CapitalGroupPipeline
+from src.pipeline import CompanyGroupPipeline
 
 # Initialize pipeline
-pipeline = CapitalGroupPipeline()
+pipeline = CompanyGroupPipeline()
 
 # Process single article
 result = pipeline.process_article(
     post_id="123", 
-    url="https://www.capitalx.com/insights/article"
+    url="https://www.Companyx.com/insights/article"
 )
 
 # Access generated posts
@@ -193,14 +193,14 @@ The test script shows:
 
 ```python
 # Test specific functionality
-from src.pipeline import CapitalGroupPipeline
+from src.pipeline import CompanyGroupPipeline
 
-pipeline = CapitalGroupPipeline()
+pipeline = CompanyGroupPipeline()
 
 # Test single article
 result = pipeline.process_article(
     "test_001", 
-    "https://www.capitalx.com/your-article-url"
+    "https://www.Companyx.com/your-article-url"
 )
 
 print(f"Success: {result['success']}")
@@ -243,8 +243,8 @@ multi_agent_post_generator/
 Test data in `data/test.xlsx`:
 ```
 postId | URL
-123    | https://www.capitalx.com/insights/article-1
-124    | https://www.capitalx.com/insights/article-2
+123    | https://www.Companyx.com/insights/article-1
+124    | https://www.Companyx.com/insights/article-2
 ```
 
 Training data in `data/train_data_with_content.csv`:
@@ -258,8 +258,8 @@ postId | postOriginal | URL | article_content
 Generated posts in CSV format:
 ```csv
 postId,posturl,platform_type,generated_post
-123,https://www.capitalx.com/article,linkedin,"Discover expert insights on market trends..."
-123,https://www.capitalx.com/article,twitter,"Market insights from Capital X experts..."
+123,https://www.Companyx.com/article,linkedin,"Discover expert insights on market trends..."
+123,https://www.Companyx.com/article,twitter,"Market insights from Company X experts..."
 ```
 
 ## Agent Details
@@ -340,4 +340,4 @@ webdriver-manager>=4.0.0
 
 ---
 
-**Note**: This system is designed for Capital X's specific content and compliance requirements. Adaptation for other financial institutions may require modifications to compliance rules, brand voice, and content strategies.
+**Note**: This system is designed for Company X's specific content and compliance requirements. Adaptation for other financial institutions may require modifications to compliance rules, brand voice, and content strategies.
